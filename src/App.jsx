@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { HashRouter, Routes, Route, useNavigate } from "react-router-dom"
 import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore"
 import { db } from "./firebase/config"
@@ -6,6 +6,8 @@ import Fuse from "fuse.js"
 import SearchBar from "./components/SearchBar"
 import CompanyCard from "./components/CompanyCard"
 import CompanyPage from "./pages/CompanyPage"
+
+const AdminPage = lazy(() => import("./pages/AdminPage"))
 
 function Home() {
   const [companies, setCompanies] = useState([])
@@ -236,6 +238,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/company/:slug" element={<CompanyPage />} />
+        <Route path="/admin" element={<Suspense fallback={null}><AdminPage /></Suspense>} />
       </Routes>
     </HashRouter>
   )
